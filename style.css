@@ -1,0 +1,214 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap');
+
+/* --- UPDATED: Green/Earth-Tone Color Palette --- */
+:root {
+    --bg-color: #E9F5DB;
+    --card-color: #f8f9f2;
+    --text-color: #3D442A;
+    --heading-color: #283618;
+    --primary-color: #606C38;
+    --accent-color: #6f993f;
+    --hover-color: #80a136;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+/* --- General & Body Styles --- */
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--heading-color);
+}
+
+h2 {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+}
+
+h2 .fas, h2 .fab {
+    margin-right: 10px;
+}
+
+section {
+    background-color: var(--card-color);
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+/* --- Header --- */
+.profile-header {
+    text-align: center;
+    padding-bottom: 30px;
+}
+
+.profile-picture {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 5px solid var(--primary-color);
+    margin-bottom: 15px;
+    box-shadow: 0 0 20px var(--shadow-color);
+}
+
+.profile-header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: #777;
+    margin-top: 5px;
+}
+
+.social-links {
+    margin-top: 15px;
+}
+
+.social-links a {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin: 0 12px;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+    transform: scale(1.2);
+}
+
+/* --- Education --- */
+.education-item {
+    margin-bottom: 20px;
+}
+
+.education-item:last-child {
+    margin-bottom: 0;
+}
+
+.education-item h3 {
+    margin-bottom: 5px;
+}
+
+.institution {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.dates {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* --- Skills --- */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.skill-tag {
+    background-color: #d8e6b1; /* Pale Green */
+    border: 1px solid #c8d3b0;
+    color: var(--heading-color);
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* --- Projects --- */
+.project-card {
+    background-color: var(--bg-color);
+    border-left: 5px solid var(--primary-color);
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    margin-top: 0;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+    border: none;
+}
+
+.github-btn {
+    background-color: var(--heading-color); /* Darkest Green */
+    color: #fff;
+    margin-top: 15px;
+}
+
+.github-btn:hover {
+    background-color: #000;
+    transform: translateY(-2px);
+}
+
+.github-btn .fab {
+    margin-right: 8px;
+}
+
+/* --- Coding Profiles --- */
+.profiles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.profile-btn {
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+.profile-btn:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px auto;
+        padding: 10px;
+    }
+    section {
+        padding: 20px;
+    }
+    .profile-header h1 {
+        font-size: 2rem;
+    }
+}

@@ -1,0 +1,134 @@
+/*
+This script handles the live clock and (inactive) last updated timestamp.
+*/
+
+// The "Last Updated" script is wrapped in a try...catch block because
+// the target element with id="lastUpdated" is commented out in the HTML.
+// This prevents an error from stopping the clock script.
+try {
+    const lastModified = new Date(document.lastModified);
+    const formattedDate = lastModified.toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+    document.getElementById("lastUpdated").innerHTML += formattedDate;
+} catch (error) {
+    // This part is expected to fail since the "lastUpdated" element is commented out.
+}
+
+function startTime() {
+    const today = new Date();
+
+    // NEW: Options object to define the exact date/time format.
+    const options = {
+        year: 'numeric',
+        month: 'short', // 'short' gives us "Oct"
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+    };
+
+    // CHANGED: This line now uses the custom options for the desired format.
+    document.getElementById('txt').innerHTML =  today.toLocaleString('en-US', options);
+    
+    setTimeout(startTime, 1000);
+}
+
+// This function is no longer used for the display but is kept to minimize changes.
+function checkTime(i) {
+    if (i < 10) { i = "0" + i };  // add zero in front of numbers < 10
+    return i;
+}
+
+// Start the clock once the script loads
+startTime();
+
+function startUserActivityTracker() {
+
+  /**
+   * --- Page View Tracker ---
+   * Fires once the page is loaded and logs the "view" event.
+   */
+  document.addEventListener('DOMContentLoaded', () => {
+    const timestamp = new Date().toISOString();
+    const eventType = 'view';
+    const eventObject = `Page: "${document.title}"`;
+    console.log(`${timestamp}, ${eventType}, ${eventObject}`);
+  });
+
+  /**
+   * --- Global Click Event Tracker ---
+   * Captures every click on any element.
+   */
+  document.addEventListener('click', (event) => {
+    const timestamp = new Date().toISOString();
+    const eventType = 'click';
+    const targetElement = event.target;
+    // Determine a user-friendly name for the clicked object.
+    const eventObject = getEventObjectType(targetElement);
+
+    console.log(`${timestamp}, ${eventType}, ${eventObject}`);
+  });
+}
+
+/**
+ * Helper function to determine a user-friendly name for the clicked HTML element,
+ * tailored for the course page structure.
+ * @param {HTMLElement} element - The element that was clicked.
+ * @returns {string} A descriptive string for the event object.
+ */
+function getEventObjectType(element) {
+  // Check for specific, meaningful parent elements first.
+  if (element.closest('#scroll-buttons')) {
+    return 'Scroll Button';
+  }
+  if (element.closest('#main-nav')) {
+    return 'Navigation Button';
+  }
+  if (element.closest('.footer-btn')) {
+    return "'Go to top' Button";
+  }
+  if (element.closest('table') && element.tagName.toLowerCase() === 'a') {
+      return 'Table Link';
+  }
+  if (element.closest('.social-links')) {
+      return 'Social Media Link';
+  }
+
+  // If no specific parent is found, check the element's own tag.
+  const tagName = element.tagName.toLowerCase();
+  switch (tagName) {
+    case 'h1':
+    case 'h2':
+    case 'h3':
+    case 'p':
+    case 'li':
+    case 'b':
+      return 'Text';
+    case 'a':
+      return 'Link';
+    case 'i':
+      return 'Icon';
+    case 'header':
+    case 'main':
+    case 'section':
+    case 'footer':
+        if(element.id) {
+            return `Layout Section (#${element.id})`
+        }
+        return 'Layout Section';
+    default:
+      // As a fallback, return the capitalized tag name.
+      return element.tagName;
+  }
+}
+
+// --- INITIALIZATION ---
+// Start both functionalities as soon as the script loads.
+
+startUserActivityTracker();
